@@ -7,7 +7,7 @@ export const T = {
   loading: 'Cargando…',
 
   homeTitle: '¡Juguemos limpio con KOKI!',
-  homeSub: 'Dos misiones para cuidar tu barrio.', // TODO CFIA: validar
+  homeSub: 'Tres misiones para cuidar tu barrio.', // TODO CFIA: validar
   play: 'Jugar',
   credits: 'Créditos',
   sound: 'Sonido',
@@ -22,6 +22,8 @@ export const T = {
   m1Desc: 'Recorre la calle, recoge los residuos y libera los desagües.',
   m2Name: 'Clasifica los residuos',
   m2Desc: 'Arrastra cada residuo al contenedor correcto.',
+  m3Name: 'Trivia de KOKI',
+  m3Desc: 'Responde 10 preguntas sobre cómo cuidar tu barrio.',
   mission: 'Misión',
   best: 'Mejor puntaje',
   notPlayed: 'Sin jugar',
@@ -61,6 +63,16 @@ export const T = {
     vidrio: 'VIDRIO',
     organico: 'ORGÁNICO',
   },
+
+  // Misión 3
+  qOf: (n, total) => `Pregunta ${n} de ${total}`,
+  score: 'Puntaje:',
+  qIntro: 'Lee la pregunta y toca la respuesta correcta.',
+  qRight: '¡Correcto!',
+  qTry: '¡Casi! Inténtalo otra vez.',
+  qReveal: 'La respuesta correcta está en verde.',
+  nextQ: 'Siguiente',
+  seeResult: 'Ver resultado',
 
   // Pausa y resultados
   paused: 'Pausa',

@@ -1,9 +1,10 @@
 # KOKI: Juguemos Limpio — videojuego HTML5 (prototipo)
 
-Juego de dos misiones para la campaña Juguemos Limpio del CFIA, pensado para abrirse dentro de la WebView de la app CFIA.
+Juego de tres misiones para la campaña Juguemos Limpio del CFIA, pensado para abrirse dentro de la WebView de la app CFIA.
 
 - **Misión 1 — Calle limpia:** calle 3D en tercera persona (Three.js). Joystick, botones «Recoger» y «Liberar desagüe», minimapa, 15 residuos y 3 desagües, cierre con lluvia.
 - **Misión 2 — Clasifica los residuos:** 4 contenedores, 4 rondas de 6 residuos. Se juega arrastrando, tocando (tarjeta y luego contenedor) o con teclado. 3 pistas por ronda.
+- **Misión 3 — Trivia de KOKI:** 10 preguntas de 4 respuestas. 100 puntos al primer intento, 50 al segundo; tras dos errores se muestra la respuesta correcta y la explicación de KOKI.
 
 ## Comandos
 
@@ -24,8 +25,10 @@ npm run build:single   # un único index.html autocontenido en dist-single/ (sin
 | `src/i18n.js` | Todos los textos visibles |
 | `src/data/mission1.js` | Posiciones de residuos y desagües |
 | `src/data/wastes.js` | Residuos de la misión 2 y su contenedor |
+| `src/data/quiz.js` | Preguntas, respuestas y explicaciones de la trivia |
 | `src/mission1/` | Mundo 3D, KOKI 3D (`koki3d.js`), minimapa, joystick |
 | `src/mission2/` | Lógica de clasificación |
+| `src/mission3/` | Trivia e ilustraciones de las respuestas |
 | `src/koki2d.js` | KOKI en SVG (menús y misión 2) |
 | `src/bridge.js` | Puente con la app nativa |
 | `src/assets/` | Logos y fuentes |
@@ -74,6 +77,7 @@ Orden de detección: `window.ReactNativeWebView.postMessage`, `window.webkit.mes
 - Licencia web de Noir Pro y Myriad Pro; hoy se usan Outfit y Source Sans 3.
 - Confirmar los HEX de amarillo, rojo y Cool Gray 7C (el libro de marca no coincide con su RGB).
 - Validar el código de colores de contenedores y la lista de residuos.
+- Validar las 10 preguntas de la trivia, sus respuestas y explicaciones (`src/data/quiz.js`).
 - Nombre real del manejador del puente.
 
 ## Depuración

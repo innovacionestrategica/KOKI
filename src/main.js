@@ -10,6 +10,8 @@ import { citySVG, mission1Art, mission2Art } from './scenery.js';
 import { COLORS } from './config.js';
 import { Mission1 } from './mission1/index.js';
 import { Mission2 } from './mission2/index.js';
+import { Mission3 } from './mission3/index.js';
+import { mission3Art } from './mission3/art.js';
 import cfiaLogo from './assets/cfia-logo.webp';
 import sealLogo from './assets/esencial-cr.webp';
 import membersLogo from './assets/colegios.webp';
@@ -141,6 +143,7 @@ function renderMap() {
       <div class="map-cards">
         ${card(1, T.m1Name, T.m1Desc, mission1Art, s.m1)}
         ${card(2, T.m2Name, T.m2Desc, mission2Art([COLORS.binPapel, COLORS.binPlastico, COLORS.binVidrio, COLORS.binOrganico], inner(icon.recycle)), s.m2)}
+        ${card(3, T.m3Name, T.m3Desc, mission3Art, s.m3)}
       </div>
     </div>`;
   el.querySelector('.back').addEventListener('click', () => {
@@ -217,7 +220,7 @@ function startMission(n) {
     return;
   }
   const ctx = {
-    root: missionRoot(n === 1 ? 'm1' : 'm2'),
+    root: missionRoot(`m${n}`),
     debug,
     reduced,
     getSafe,
@@ -226,11 +229,11 @@ function startMission(n) {
     onComplete: (res) => missionComplete(res),
   };
   if (n === 1) ctx.renderer = getRenderer();
-  show(n === 1 ? 'm1' : 'm2');
+  show(`m${n}`);
   state.missionId = n;
   state.t0 = performance.now();
   try {
-    state.mission = n === 1 ? new Mission1(ctx) : new Mission2(ctx);
+    state.mission = n === 1 ? new Mission1(ctx) : n === 2 ? new Mission2(ctx) : new Mission3(ctx);
     state.mission.start();
   } catch (err) {
     console.error(err);
@@ -257,7 +260,7 @@ function endMission() {
 }
 
 function missionComplete(res) {
-  const key = res.mission === 1 ? 'm1' : 'm2';
+  const key = `m${res.mission}`;
   const record = store.saveMission(key, res.points, res.stars);
   const duration = Math.round((performance.now() - state.t0) / 1000);
   send('mission_complete', { mission: res.mission, points: res.points, stars: res.stars, duration });
@@ -360,13 +363,13 @@ function openResult(res, record) {
     <div class="result-grid"><div><b>${res.points}</b><span>${T.resultPoints}</span></div>${detail}</div>
     <p class="result-msg">${res.mission === 1 ? T.m1Finale : T.resultMsg}</p>
     <div class="row"><button class="btn btn-white again">${icon.restart}${T.again}</button>
-    ${res.mission === 1 ? `<button class="btn btn-primary next">${T.next}</button>` : `<button class="btn btn-primary mapb">${icon.map}${T.map}</button>`}</div>
+    ${res.mission < 3 ? `<button class="btn btn-primary next">${T.next}</button>` : `<button class="btn btn-primary mapb">${icon.map}${T.map}</button>`}</div>
   </div>`;
   el.classList.add('on');
   for (let i = 0; i < res.stars; i++) setTimeout(() => audio.sfx.star(i), 250 + i * 300);
   el.querySelector('.again').addEventListener('click', () => startMission(res.mission));
   const nx = el.querySelector('.next');
-  if (nx) nx.addEventListener('click', () => startMission(2));
+  if (nx) nx.addEventListener('click', () => startMission(res.mission + 1));
   const mp = el.querySelector('.mapb');
   if (mp) mp.addEventListener('click', () => exitToMap());
 }
@@ -398,7 +401,7 @@ function rotateEl() {
 }
 
 function checkOrientation() {
-  const inMission = state.screen === 'm1' || state.screen === 'm2';
+  const inMission = /^m[123]$/.test(state.screen);
   const show = inMission && isPortrait();
   const el = rotateEl();
   el.style.display = show ? 'grid' : 'none';
@@ -436,7 +439,7 @@ window.CFIAGame = {
     return false;
   },
   getState() {
-    return { screen: state.screen, overlay: state.overlay, muted: audio.isMuted(), mission: state.mission ? state.mission.getState() : null, progress: { m1: store.load().m1, m2: store.load().m2 } };
+    return { screen: state.screen, overlay: state.overlay, muted: audio.isMuted(), mission: state.mission ? state.mission.getState() : null, progress: { m1: store.load().m1, m2: store.load().m2, m3: store.load().m3 } };
   },
 };
 

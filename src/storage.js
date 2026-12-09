@@ -7,6 +7,7 @@ const defaults = () => ({
   reducedMotion: false,
   m1: { stars: 0, best: 0 },
   m2: { stars: 0, best: 0 },
+  m3: { stars: 0, best: 0 },
 });
 
 let memory = null;
@@ -18,7 +19,7 @@ export function load() {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      data = { ...data, ...parsed, m1: { ...data.m1, ...(parsed.m1 || {}) }, m2: { ...data.m2, ...(parsed.m2 || {}) } };
+      data = { ...data, ...parsed, m1: { ...data.m1, ...(parsed.m1 || {}) }, m2: { ...data.m2, ...(parsed.m2 || {}) }, m3: { ...data.m3, ...(parsed.m3 || {}) } };
     }
   } catch (e) {
     /* sin almacenamiento: seguimos en memoria */

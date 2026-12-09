@@ -49,4 +49,13 @@ export const MISSION2 = {
   pointsStreak: 10,
 };
 
+export const MISSION3 = {
+  pointsFirst: 100, // acierto al primer intento
+  pointsSecond: 50, // acierto al segundo intento
+  // Estrellas según aciertos al primer intento (de 10). TODO CFIA: validar.
+  starThree: 9,
+  starTwo: 7,
+  starOne: 5,
+};
+
 export const STORAGE_KEY = 'koki-juguemos-limpio-v1';
