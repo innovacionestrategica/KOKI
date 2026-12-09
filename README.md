@@ -14,7 +14,7 @@ npm run build          # carpeta estática en dist/ para alojar en el dominio de
 npm run build:single   # un único index.html autocontenido en dist-single/ (sin red)
 ```
 
-`dist-single/index.html` ya está compilado en este paquete.
+`docs/index.html` es el juego ya compilado en un solo archivo: es lo que publica GitHub Pages. Después de cada cambio, ejecutar `npm run build:single` y copiar `dist-single/index.html` a `docs/index.html`.
 
 ## Estructura
 
