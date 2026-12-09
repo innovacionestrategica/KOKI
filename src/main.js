@@ -298,16 +298,21 @@ function openPause() {
     <h2>${T.paused}</h2>
     <button class="btn btn-primary resume">${icon.play}${T.resume}</button>
     <button class="toggle snd" aria-pressed="${!audio.isMuted()}"><span>${T.sound}</span><span>${audio.isMuted() ? T.off : T.on}</span></button>
+    <button class="toggle mus" aria-pressed="${audio.isMusicOn()}"><span>${T.music}</span><span>${audio.isMusicOn() ? T.on : T.off}</span></button>
     <button class="toggle mot" aria-pressed="${!!s.reducedMotion}"><span>${T.reducedMotion}</span><span>${s.reducedMotion ? T.on : T.off}</span></button>
     <div class="row"><button class="btn btn-white restart">${icon.restart}${T.restart}</button><button class="btn btn-ghost exit">${icon.map}${T.map}</button></div>
   </div>`;
   el.classList.add('on');
   el.querySelector('.resume').addEventListener('click', resumeMission);
   el.querySelector('.snd').addEventListener('click', (e) => {
-    audio.resume();
     toggleSound(null);
     e.currentTarget.setAttribute('aria-pressed', String(!audio.isMuted()));
     e.currentTarget.lastElementChild.textContent = audio.isMuted() ? T.off : T.on;
+  });
+  el.querySelector('.mus').addEventListener('click', (e) => {
+    audio.setMusic(!audio.isMusicOn());
+    e.currentTarget.setAttribute('aria-pressed', String(audio.isMusicOn()));
+    e.currentTarget.lastElementChild.textContent = audio.isMusicOn() ? T.on : T.off;
   });
   el.querySelector('.mot').addEventListener('click', (e) => {
     const v = !store.load().reducedMotion;
@@ -449,13 +454,16 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     if (state.mission && !state.overlay) openPause();
     audio.suspend();
-  }
+  } else if (!state.mission) audio.resume();
 });
 window.addEventListener('pagehide', () => {
   if (state.mission && !state.overlay) openPause();
   audio.suspend();
 });
 window.addEventListener('pointerdown', unlockAudio, { passive: true });
+window.addEventListener('pointerup', unlockAudio, { passive: true });
+window.addEventListener('touchend', unlockAudio, { passive: true });
+window.addEventListener('click', unlockAudio, { passive: true });
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && state.overlay === 'pause') resumeMission();
 });

@@ -300,3 +300,8 @@ h1, h2, h3, p { margin: 0; }
 @media (max-height: 380px) and (orientation: landscape) {
   .home-copy p { display: none; }
 }
+@media (max-height: 400px) {
+  .modal { gap: 6px; padding-top: 12px; padding-bottom: 12px; }
+  .modal h2 { font-size: 22px; }
+  .toggle { min-height: 44px; }
+}

@@ -43,6 +43,9 @@ npm run build:single   # un único index.html autocontenido en dist-single/ (sin
 - `configuration.allowsInlineMediaPlayback = true`.
 - Local: `loadFileURL(_:allowingReadAccessTo:)` con la carpeta de `dist-single`.
 - Registrar el manejador de mensajes con el nombre `cfiaBridge` (o cambiar `BRIDGE_NAME` en `src/config.js`).
+- Sonido con el interruptor de silencio activado: lo decide la app con `AVAudioSession` (categoría `.playback` = suena siempre; `.ambient` = respeta el silencio).
+
+**Sonido:** efectos y música de fondo sintetizados con Web Audio (sin archivos). Se activan con el primer toque. En Pausa hay interruptores de Sonido y Música.
 
 **Requisitos:** WebGL 2 para la misión 1 (iOS 15+, Android System WebView 100+). Sin WebGL 2, el juego avisa y ofrece la misión 2.
 

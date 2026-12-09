@@ -11,6 +11,7 @@ export const T = {
   play: 'Jugar',
   credits: 'Créditos',
   sound: 'Sonido',
+  music: 'Música',
   soundOn: 'Sonido activado',
   soundOff: 'Sonido desactivado',
   back: 'Volver',

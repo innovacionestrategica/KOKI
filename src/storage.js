@@ -3,6 +3,7 @@ import { STORAGE_KEY } from './config.js';
 
 const defaults = () => ({
   muted: false,
+  music: true,
   reducedMotion: false,
   m1: { stars: 0, best: 0 },
   m2: { stars: 0, best: 0 },

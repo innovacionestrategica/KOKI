@@ -5,7 +5,7 @@ import { MISSION1 as C } from '../config.js';
 import { STREET, LITTER, DRAINS } from '../data/mission1.js';
 import { T } from '../i18n.js';
 import { icon } from '../icons.js';
-import { sfx, rain } from '../audio.js';
+import { sfx, rain, duckMusic } from '../audio.js';
 import { buildWorld, paint } from './world.js';
 import { createKoki } from './koki3d.js';
 import { Minimap } from './minimap.js';
@@ -869,6 +869,7 @@ export class Mission1 {
     }
     this.rain.visible = true;
     rain(true);
+    duckMusic(true);
     sfx.win();
     this._tip(T.tipDone, 5);
     this.el.pick.style.visibility = 'hidden';
@@ -877,6 +878,7 @@ export class Mission1 {
 
   _report() {
     rain(false);
+    duckMusic(false);
     const time = this.elapsed;
     const bonus = Math.max(0, Math.round(C.bonusBaseSeconds - time));
     const points = this.points + bonus;
@@ -952,6 +954,7 @@ export class Mission1 {
     this.destroyed = true;
     this.renderer.setAnimationLoop(null);
     rain(false);
+    duckMusic(false);
     const { pick, drain, pause } = this.el;
     pick.removeEventListener('pointerdown', this.h.pickDown);
     pick.removeEventListener('pointerup', this.h.pickUp);
