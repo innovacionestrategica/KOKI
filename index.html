@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<title>KOKI: Juguemos Limpio</title>
+<meta name="claude:search" content="Videojuego para celular de la campaña Juguemos Limpio del CFIA, protagonizado por KOKI, un balón de fútbol. En la primera misión se recorre una calle en 3D para recoger residuos y liberar desagües; en la segunda se arrastran residuos a contenedores de papel, plástico, vidrio y orgánico. Estilo de juego móvil con joystick, botones grandes y colores verde y amarillo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#066A32">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <section id="loading" class="screen on" aria-live="polite">
+    <div class="load-box">
+      <div class="load-ball" aria-hidden="true"></div>
+      <p class="load-title">KOKI: Juguemos Limpio</p>
+      <p class="load-msg">Cargando…</p>
+    </div>
+  </section>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
