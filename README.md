@@ -6,6 +6,8 @@ Juego de tres misiones para la campaña Juguemos Limpio del CFIA, pensado para a
 - **Misión 2 — Clasifica los residuos:** 4 contenedores, 4 rondas de 6 residuos. Se juega arrastrando, tocando (tarjeta y luego contenedor) o con teclado. 3 pistas por ronda.
 - **Misión 3 — Trivia de KOKI:** 10 preguntas de 4 respuestas. 100 puntos al primer intento, 50 al segundo; tras dos errores se muestra la respuesta correcta y la explicación de KOKI.
 
+**Navegación:** Portada (un botón «¡Jugar!») → Mapa con un camino y tres estaciones (KOKI y un banderín señalan la misión sugerida; arriba, el total de estrellas) → Ficha de la misión (objetivo, cómo se juega, estrellas y «¡Jugar!») → Misión → Resultado (volver al mapa, jugar otra vez o pasar a la siguiente). La pausa tiene Continuar, Reiniciar, Misiones y tres interruptores: sonido, música y menos movimiento.
+
 ## Comandos
 
 ```bash

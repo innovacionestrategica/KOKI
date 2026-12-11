@@ -21,6 +21,10 @@ export const icon = {
   grate: ui(`<rect x="3" y="6" width="18" height="12" rx="2" ${S}/><path ${S} stroke-width="2" d="M7.5 9v6M10.5 9v6M13.5 9v6M16.5 9v6"/>`),
   bag: ui(`<path d="M9.4 5.2 8 3h8l-1.4 2.2c3.3 1.4 5.6 4.9 5.6 8.8 0 4.3-3 7-8.2 7S3.8 18.3 3.8 14c0-3.9 2.3-7.4 5.6-8.8Z" fill="#231F20"/><path d="M8.5 5.5h7" stroke="#808285" stroke-width="1.6" stroke-linecap="round"/><path d="M8 12.5c.8-1.6 2-2.6 3.4-3" stroke="#808285" stroke-width="1.3" fill="none" stroke-linecap="round"/>`),
   checklist: ui(`<rect x="4" y="3.5" width="16" height="18" rx="2.5" fill="#009244"/><rect x="8.5" y="2" width="7" height="3.6" rx="1.2" fill="#E1EBD9" stroke="#066A32" stroke-width="1"/><path d="m7 10 1.4 1.4L11 8.8M7 15.5l1.4 1.4 2.6-2.6" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 10h4.5M13 15.5h4.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>`),
+  info: ui(`<circle cx="12" cy="12" r="9.5" ${S}/><path ${S} d="M12 11v6"/><circle cx="12" cy="7.4" r="1.5" fill="currentColor"/>`),
+  music: ui(`<path d="M9 17.5V5.5l11-2.5v12" ${S}/><circle cx="6.5" cy="17.5" r="3" fill="currentColor"/><circle cx="17.5" cy="15" r="3" fill="currentColor"/>`),
+  flag: ui(`<path ${S} d="M5 21V4M5 4h11l-2 4 2 4H5"/>`),
+  next: ui(`<path ${S} stroke-width="3" d="M5 12h13M13 6l6 6-6 6"/>`),
   phone: ui(`<rect x="7" y="2.5" width="10" height="19" rx="2.2" ${S}/><path ${S} stroke-width="2" d="M10.5 18.5h3"/>`),
   recycle: ui(
     `<g fill="currentColor"><path d="M10.3 3.6c.8-1.3 2.6-1.3 3.4 0l2.1 3.6 1.3-.8-.9 4.3-4.2-1.3 1.3-.8L12 5.6 9.6 9.8 7.3 8.4z"/><path d="M20.6 14.2c.7 1.3-.2 2.9-1.7 2.9h-4.2v1.5l-3-3.2 3-3v1.5h3.5l-2.4-4.2 2.4-1.4z"/><path d="M5.1 17.1c-1.5 0-2.4-1.6-1.7-2.9l2.1-3.7-1.3-.8 4.2-1.1.9 4.3-1.3-.7-1.7 3.1h4.8v2.7z"/></g>`

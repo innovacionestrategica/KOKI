@@ -57,10 +57,3 @@ export const cityStrip = `<svg viewBox="0 0 1200 150" preserveAspectRatio="xMidY
 <g fill="#3f9a47" stroke="#231F20" stroke-width="1.5"><circle cx="210" cy="74" r="12"/><circle cx="250" cy="70" r="14"/><circle cx="460" cy="72" r="13"/><circle cx="520" cy="76" r="10"/><circle cx="660" cy="74" r="12"/><circle cx="760" cy="72" r="13"/><circle cx="900" cy="74" r="12"/><circle cx="1180" cy="72" r="12"/></g>
 <g fill="#7a5233"><rect x="208" y="84" width="4" height="9"/><rect x="248" y="82" width="4" height="11"/><rect x="458" y="84" width="4" height="9"/><rect x="518" y="84" width="4" height="9"/><rect x="658" y="84" width="4" height="9"/><rect x="758" y="84" width="4" height="9"/><rect x="898" y="84" width="4" height="9"/><rect x="1178" y="82" width="4" height="11"/></g>
 </svg>`;
-
-export const mission3Art = `<svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<rect width="320" height="120" fill="#009244"/><rect x="92" y="12" width="210" height="96" rx="14" fill="#E1EBD9"/>
-<path d="M112 28h170" stroke="#231F20" stroke-width="6" stroke-linecap="round"/><path d="M140 40h114" stroke="#066A32" stroke-width="6" stroke-linecap="round"/>
-<g fill="#fff" stroke="#009244" stroke-width="2.5"><rect x="106" y="54" width="88" height="22" rx="7"/><rect x="200" y="54" width="88" height="22" rx="7"/><rect x="106" y="80" width="88" height="22" rx="7"/><rect x="200" y="80" width="88" height="22" rx="7"/></g>
-<circle cx="48" cy="62" r="30" fill="#fff" stroke="#231F20" stroke-width="3"/><text x="48" y="76" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="700" font-size="40" fill="#066A32">?</text>
-</svg>`;

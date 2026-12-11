@@ -18,14 +18,30 @@ export const T = {
   home: 'Inicio',
 
   mapTitle: 'Elige una misión',
+  // Guía en el mapa
+  flagStart: '¡Empieza aquí!',
+  flagNext: '¡Sigue aquí!',
+  flagMore: '¡Gana más estrellas!',
+  champion: '¡Campeón!',
+  starsTotal: 'Estrellas ganadas',
+  // Ficha de misión
+  playNow: '¡Jugar!',
+  close: 'Cerrar',
+  m1Goal: 'Recoge 15 residuos y destapa 3 desagües.',
+  m1How: 'Muévete con el joystick y toca «Recoger».',
+  m2Goal: 'Pon 24 residuos en su contenedor.',
+  m2How: 'Arrastra cada residuo hasta su contenedor.',
+  m3Goal: 'Responde 10 preguntas sobre tu barrio.',
+  m3How: 'Toca la respuesta correcta.',
   m1Name: 'Calle limpia',
-  m1Desc: 'Recorre la calle, recoge los residuos y libera los desagües.',
+  m1Desc: 'Limpia la calle y los desagües.',
   m2Name: 'Clasifica los residuos',
-  m2Desc: 'Arrastra cada residuo al contenedor correcto.',
+  m2Desc: 'Pon cada residuo en su contenedor.',
   m3Name: 'Trivia de KOKI',
-  m3Desc: 'Responde 10 preguntas sobre cómo cuidar tu barrio.',
+  m3Desc: 'Responde 10 preguntas.',
   mission: 'Misión',
   best: 'Mejor puntaje',
+  pts: 'pts',
   notPlayed: 'Sin jugar',
 
   // Misión 1
@@ -78,7 +94,7 @@ export const T = {
   paused: 'Pausa',
   resume: 'Continuar',
   restart: 'Reiniciar',
-  reducedMotion: 'Movimiento reducido',
+  reducedMotion: 'Menos movimiento',
   on: 'Sí',
   off: 'No',
   exitMap: 'Salir al mapa',
@@ -88,7 +104,7 @@ export const T = {
   resultAccuracy: 'Aciertos al primer intento',
   resultMsg: '¡Gracias por jugar limpio!', // TODO CFIA: mensaje central de la campaña
   again: 'Jugar otra vez',
-  next: 'Siguiente misión',
+  next: 'Siguiente',
   map: 'Misiones',
   newRecord: '¡Nuevo récord!',
 

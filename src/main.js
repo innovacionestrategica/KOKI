@@ -6,12 +6,11 @@ import * as audio from './audio.js';
 import { send } from './bridge.js';
 import { icon } from './icons.js';
 import { kokiSVG } from './koki2d.js';
-import { citySVG, mission1Art, mission2Art } from './scenery.js';
 import { COLORS } from './config.js';
 import { Mission1 } from './mission1/index.js';
 import { Mission2 } from './mission2/index.js';
 import { Mission3 } from './mission3/index.js';
-import { mission3Art } from './mission3/art.js';
+import { mapArt1, mapArt2, mapArt3, stIcon1, stIcon2, stIcon3, worldSky, mapGroundLand, mapGroundPort, homeGround } from './mapArt.js';
 import cfiaLogo from './assets/cfia-logo.webp';
 import sealLogo from './assets/esencial-cr.webp';
 import membersLogo from './assets/colegios.webp';
@@ -88,13 +87,13 @@ function show(id) {
 function renderHome() {
   const el = screen('home');
   el.innerHTML = `
-    <div class="menu-bg"><div class="city">${citySVG}</div><div class="hill"></div></div>
+    <div class="world">${worldSky}${homeGround}</div>
     <div class="home">
       <div class="home-top"><span class="badge"><b>${T.badgeTop}</b><i>${T.badgeBottom}</i></span>
-        <button class="icon-btn snd" aria-label="${T.sound}">${soundIcon()}</button></div>
+        <span class="top-r"><button class="icon-btn info" aria-label="${T.credits}">${icon.info}</button><button class="icon-btn snd" aria-label="${T.sound}">${soundIcon()}</button></span></div>
       <div class="home-main">
         <div class="home-copy"><h1>${T.homeTitle}</h1><p>${T.homeSub}</p>
-          <div class="home-actions"><button class="btn btn-primary play">${icon.play}${T.play}</button><button class="btn btn-white cred">${T.credits}</button></div></div>
+          <button class="btn btn-cta big pulse play">${icon.play}${T.playNow}</button></div>
         <div class="home-koki">${kokiSVG('wave')}</div>
       </div>
       <div class="home-foot"><span class="logo-pill"><img src="${cfiaLogo}" alt="CFIA" width="880" height="202"></span></div>
@@ -105,7 +104,7 @@ function renderHome() {
     renderMap();
     show('map');
   });
-  el.querySelector('.cred').addEventListener('click', () => {
+  el.querySelector('.info').addEventListener('click', () => {
     unlockAudio();
     audio.sfx.click();
     renderCredits();
@@ -125,46 +124,95 @@ function toggleSound(btn) {
 }
 
 // ---------- Mapa de misiones ----------
+const MISSIONS = [
+  { n: 1, name: () => T.m1Name, goal: () => T.m1Goal, how: () => T.m1How, art: () => mapArt1, ico: () => stIcon1 },
+  { n: 2, name: () => T.m2Name, goal: () => T.m2Goal, how: () => T.m2How, art: () => mapArt2, ico: () => stIcon2 },
+  { n: 3, name: () => T.m3Name, goal: () => T.m3Goal, how: () => T.m3How, art: () => mapArt3, ico: () => stIcon3 },
+];
+
+// Misión sugerida: la primera sin jugar; si todas se jugaron, la primera sin 3 estrellas; 0 si no queda ninguna.
+function nextMission(s) {
+  for (const m of MISSIONS) if (!s[`m${m.n}`].best) return m.n;
+  for (const m of MISSIONS) if (s[`m${m.n}`].stars < 3) return m.n;
+  return 0;
+}
+
 function renderMap() {
   const el = screen('map');
   const s = store.load();
-  const card = (n, name, desc, art, rec) => `
-    <article class="mcard">
-      <div class="art">${art}<span class="num">${T.mission} ${n}</span></div>
-      <div class="body"><h2>${name}</h2><p>${desc}</p>
-        <div class="meta">${starsHTML(rec.stars)}<span>${rec.best ? `${T.best}: <b>${rec.best}</b>` : T.notPlayed}</span></div>
-        <button class="btn btn-primary go" data-m="${n}">${icon.play}${T.play}</button></div>
-    </article>`;
+  const nx = nextMission(s);
+  const played = MISSIONS.some((m) => s[`m${m.n}`].best);
+  const allPlayed = MISSIONS.every((m) => s[`m${m.n}`].best);
+  const flag = !played ? T.flagStart : !allPlayed ? T.flagNext : T.flagMore;
+  const total = MISSIONS.reduce((a, m) => a + s[`m${m.n}`].stars, 0);
+  const champ = nx === 0;
+  const station = (m) => {
+    const rec = s[`m${m.n}`];
+    const isNext = m.n === nx;
+    const koki = isNext || (champ && m.n === 3) ? `<span class="st-koki" aria-hidden="true">${kokiSVG(champ ? 'cheer' : played ? 'thumb' : 'wave')}</span>` : '';
+    return `<button class="st st${m.n}${isNext ? ' next' : ''}" data-m="${m.n}" aria-label="${T.mission} ${m.n}: ${m.name()}. ${rec.stars} de 3 estrellas.">
+        ${isNext ? `<span class="st-flag">${flag}</span>` : ''}${champ && m.n === 3 ? `<span class="st-flag">${T.champion}</span>` : ''}
+        <span class="st-disc">${m.ico()}</span><span class="st-num" aria-hidden="true">${m.n}</span>${koki}
+        <span class="st-under"><span class="st-name">${m.name()}</span>${starsHTML(rec.stars, 'stars st-stars')}</span>
+      </button>`;
+  };
   el.innerHTML = `
-    <div class="menu-bg"><div class="city">${citySVG}</div><div class="hill"></div></div>
-    <div class="map">
+    <div class="world">${worldSky}${mapGroundLand}${mapGroundPort}</div>
+    <div class="wmap">
       <div class="map-top"><button class="icon-btn back" aria-label="${T.home}">${icon.home}</button><h1>${T.mapTitle}</h1>
+        <span class="pill tstars" aria-label="${T.starsTotal}: ${total} de 9">${icon.star}<b>${total}/9</b></span>
         <button class="icon-btn snd" aria-label="${T.sound}">${soundIcon()}</button></div>
-      <div class="map-cards">
-        ${card(1, T.m1Name, T.m1Desc, mission1Art, s.m1)}
-        ${card(2, T.m2Name, T.m2Desc, mission2Art([COLORS.binPapel, COLORS.binPlastico, COLORS.binVidrio, COLORS.binOrganico], inner(icon.recycle)), s.m2)}
-        ${card(3, T.m3Name, T.m3Desc, mission3Art, s.m3)}
-      </div>
+      ${MISSIONS.map(station).join('')}
     </div>`;
   el.querySelector('.back').addEventListener('click', () => {
     audio.sfx.click();
     show('home');
   });
   el.querySelector('.snd').addEventListener('click', (e) => toggleSound(e.currentTarget));
-  el.querySelectorAll('.go').forEach((b) =>
-    b.addEventListener('click', () => {
-      unlockAudio();
-      audio.sfx.click();
-      startMission(Number(b.dataset.m));
-    })
-  );
+  el.querySelectorAll('.st').forEach((b) => b.addEventListener('click', () => openSheet(Number(b.dataset.m))));
+}
+
+// Ficha de misión: qué hay que hacer, cómo se juega y un solo botón grande.
+function openSheet(n) {
+  unlockAudio();
+  audio.sfx.click();
+  const m = MISSIONS[n - 1];
+  const rec = store.load()[`m${n}`];
+  state.overlay = 'sheet';
+  const el = overlay();
+  el.innerHTML = `<div class="modal sheet">
+    <button class="icon-btn x" aria-label="${T.close}">${icon.close}</button>
+    <div class="sh-art">${m.art()}<span class="sh-num" aria-hidden="true">${n}</span></div>
+    <div class="sh-body">
+      <span class="sh-tag">${T.mission} ${n}</span>
+      <h2>${m.name()}</h2>
+      <ul class="sh-list"><li>${icon.flag}<span>${m.goal()}</span></li><li>${icon.hand}<span>${m.how()}</span></li></ul>
+      <div class="sh-rec">${starsHTML(rec.stars)}${rec.best ? `<span>${T.best}: <b>${rec.best}</b></span>` : ''}</div>
+      <button class="btn btn-primary big go">${icon.play}${T.playNow}</button>
+    </div>
+  </div>`;
+  el.classList.add('on');
+  el.onclick = (e) => {
+    if (e.target === el && state.overlay === 'sheet') closeSheet();
+  };
+  el.querySelector('.x').addEventListener('click', closeSheet);
+  el.querySelector('.go').addEventListener('click', () => {
+    audio.sfx.click();
+    startMission(n);
+  });
+  el.querySelector('.go').focus({ preventScroll: true });
+}
+
+function closeSheet() {
+  audio.sfx.click();
+  closeOverlay();
 }
 
 // ---------- Créditos ----------
 function renderCredits() {
   const el = screen('credits');
   el.innerHTML = `
-    <div class="menu-bg"><div class="city">${citySVG}</div><div class="hill"></div></div>
+    <div class="world">${worldSky}${homeGround}</div>
     <div class="credits-wrap">
       <div class="map-top"><button class="icon-btn back" aria-label="${T.home}">${icon.home}</button><h1>${T.creditsTitle}</h1></div>
       <div class="body"><div class="credits-card">
@@ -297,32 +345,31 @@ function openPause() {
   state.overlay = 'pause';
   const s = store.load();
   const el = overlay();
-  el.innerHTML = `<div class="modal">
+  el.onclick = null;
+  const tgl = (cls, on, ic, label) => `<button class="tgl ${cls}" aria-pressed="${on}"><span class="ti">${ic}</span><span>${label}</span></button>`;
+  el.innerHTML = `<div class="modal pz">
     <h2>${T.paused}</h2>
-    <button class="btn btn-primary resume">${icon.play}${T.resume}</button>
-    <button class="toggle snd" aria-pressed="${!audio.isMuted()}"><span>${T.sound}</span><span>${audio.isMuted() ? T.off : T.on}</span></button>
-    <button class="toggle mus" aria-pressed="${audio.isMusicOn()}"><span>${T.music}</span><span>${audio.isMusicOn() ? T.on : T.off}</span></button>
-    <button class="toggle mot" aria-pressed="${!!s.reducedMotion}"><span>${T.reducedMotion}</span><span>${s.reducedMotion ? T.on : T.off}</span></button>
-    <div class="row"><button class="btn btn-white restart">${icon.restart}${T.restart}</button><button class="btn btn-ghost exit">${icon.map}${T.map}</button></div>
+    <button class="btn btn-primary big resume">${icon.play}${T.resume}</button>
+    <div class="row"><button class="btn btn-white restart">${icon.restart}${T.restart}</button><button class="btn btn-white exit">${icon.map}${T.map}</button></div>
+    <div class="tgls">${tgl('snd', !audio.isMuted(), soundIcon(), T.sound)}${tgl('mus', audio.isMusicOn(), icon.music, T.music)}${tgl('mot', !!s.reducedMotion, icon.motion, T.reducedMotion)}</div>
   </div>`;
   el.classList.add('on');
   el.querySelector('.resume').addEventListener('click', resumeMission);
   el.querySelector('.snd').addEventListener('click', (e) => {
     toggleSound(null);
-    e.currentTarget.setAttribute('aria-pressed', String(!audio.isMuted()));
-    e.currentTarget.lastElementChild.textContent = audio.isMuted() ? T.off : T.on;
+    const b = e.currentTarget;
+    b.setAttribute('aria-pressed', String(!audio.isMuted()));
+    b.querySelector('.ti').innerHTML = soundIcon();
   });
   el.querySelector('.mus').addEventListener('click', (e) => {
     audio.setMusic(!audio.isMusicOn());
     e.currentTarget.setAttribute('aria-pressed', String(audio.isMusicOn()));
-    e.currentTarget.lastElementChild.textContent = audio.isMusicOn() ? T.on : T.off;
   });
   el.querySelector('.mot').addEventListener('click', (e) => {
     const v = !store.load().reducedMotion;
     store.save({ reducedMotion: v });
     applyReduced();
     e.currentTarget.setAttribute('aria-pressed', String(v));
-    e.currentTarget.lastElementChild.textContent = v ? T.on : T.off;
   });
   el.querySelector('.restart').addEventListener('click', () => {
     audio.resume();
@@ -352,6 +399,7 @@ function exitToMap() {
 function openResult(res, record) {
   state.overlay = 'result';
   const el = overlay();
+  el.onclick = null;
   const detail =
     res.mission === 1
       ? `<div><b>${fmtTime(res.time)}</b><span>${T.resultTime}</span></div>`
@@ -362,8 +410,8 @@ function openResult(res, record) {
     ${record ? `<span class="record">${T.newRecord}</span>` : ''}
     <div class="result-grid"><div><b>${res.points}</b><span>${T.resultPoints}</span></div>${detail}</div>
     <p class="result-msg">${res.mission === 1 ? T.m1Finale : T.resultMsg}</p>
-    <div class="row"><button class="btn btn-white again">${icon.restart}${T.again}</button>
-    ${res.mission < 3 ? `<button class="btn btn-primary next">${T.next}</button>` : `<button class="btn btn-primary mapb">${icon.map}${T.map}</button>`}</div>
+    <div class="row">${res.mission < 3 ? `<button class="icon-btn mapb" aria-label="${T.map}">${icon.map}</button>` : ''}<button class="btn btn-white again">${icon.restart}${T.again}</button>
+    ${res.mission < 3 ? `<button class="btn btn-primary next">${T.next}${icon.next}</button>` : `<button class="btn btn-primary mapb">${icon.map}${T.map}</button>`}</div>
   </div>`;
   el.classList.add('on');
   for (let i = 0; i < res.stars; i++) setTimeout(() => audio.sfx.star(i), 250 + i * 300);
@@ -377,6 +425,7 @@ function openResult(res, record) {
 function openNoGL() {
   state.overlay = 'nogl';
   const el = overlay();
+  el.onclick = null;
   el.innerHTML = `<div class="modal"><h2>${T.m1Name}</h2><p class="result-msg">${T.noGL}</p>
     <div class="row"><button class="btn btn-white mapb">${icon.map}${T.map}</button><button class="btn btn-primary m2b">${T.goM2}</button></div></div>`;
   el.classList.add('on');
@@ -420,6 +469,10 @@ window.CFIAGame = {
     audio.setMuted(!!m);
   },
   handleBack() {
+    if (state.overlay === 'sheet') {
+      closeOverlay();
+      return true;
+    }
     if (state.overlay === 'pause') {
       resumeMission();
       return true;
@@ -469,6 +522,7 @@ window.addEventListener('touchend', unlockAudio, { passive: true });
 window.addEventListener('click', unlockAudio, { passive: true });
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && state.overlay === 'pause') resumeMission();
+  else if (e.key === 'Escape' && state.overlay === 'sheet') closeSheet();
 });
 // Evita el menú contextual y el zoom por gesto en iOS
 document.addEventListener('contextmenu', (e) => e.preventDefault());
